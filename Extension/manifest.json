@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Kantpad",
+  "version": "1.0",
+  "description": "Låter Kantpad spola i YouTube-videor med styrplattan. Läser bara videons tid och längd.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArJtHrBIl08HFH3a2ZIHYlUn7l7lJ2rlNZhkSGU45r744w7wKNwBLjj1N6qM3iswfCmLHAf3xGV5pqUeRZ+RnbgE1PtauilTvUXpyT803KMkDM4qayQsWPxl0RiUYrOJapJULwCWTDaU/oGU1sbt79R72yaaVmVxfcx0FZh9EQQ3sQmCHWuU2s6OsM7e+Bk2XiR7C8Jq1Er1A6eQQ2Ot4JTCEhqTP/qJK3kgFq1oPfoqrJhHnMvjB702adv1bKCE4TuDuDo2fPh3K3joCy4RIkveRpM5Qutz2+GXYzh5WTQQkn/sNTSuAZNPQluzmgRtEnJ8KGqJfRN18EruKorfenwIDAQAB",
+  "permissions": ["nativeMessaging", "scripting", "alarms"],
+  "host_permissions": ["https://*.youtube.com/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://*.youtube.com/*"], "js": ["video.js"], "all_frames": true, "run_at": "document_idle" }
+  ],
+  "icons": { "128": "icon.png" }
+}
